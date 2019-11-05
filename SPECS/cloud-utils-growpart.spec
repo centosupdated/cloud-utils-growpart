@@ -1,9 +1,10 @@
 Name:		cloud-utils-growpart
 Version:	0.29
-Release:	2%{?dist}
+Release:	3%{?dist}
 License:	GPLv3
 Group:		System Environment/Base
 Source0:	https://launchpad.net/cloud-utils/trunk/%{version}/+download/cloud-utils-%{version}.tar.gz
+Patch0001:	0001-growpart-fix-bug-occurring-if-start-sector-and-size-.patch
 URL:		https://launchpad.net/cloud-utils
 Source1:	LICENSE
 
@@ -24,7 +25,7 @@ primarily used in cloud images in conjunction with the dracut-modules-growroot
 package to grow the root partition on first boot.
 
 %prep
-%setup -q -n cloud-utils-%{version}
+%autosetup -n cloud-utils-%{version} -p1
 
 %build
 
@@ -45,6 +46,11 @@ cp man/growpart.* $RPM_BUILD_ROOT/%{_mandir}/man1/
 %doc %{_mandir}/man1/growpart.*
 
 %changelog
+* Wed Sep 04 2019 Miroslav Rezanina <mrezanin@redhat.com> - 0.29-3
+- Fix growpart error when partition size matches partition offset
+- Resolves: rhbz#1666854
+  (growpart fails when partition start sector is the same as partition size)
+
 * Wed Apr 19 2017 Charalampos Stratakis <cstratak@redhat.com> - 0.29-2
 - Import to RHEL 7
 Resolves: rhbz#1308711

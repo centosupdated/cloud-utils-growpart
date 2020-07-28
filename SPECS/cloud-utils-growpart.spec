@@ -1,10 +1,9 @@
 Name:		cloud-utils-growpart
-Version:	0.29
-Release:	3%{?dist}
+Version:	0.31
+Release:	1%{?dist}
 License:	GPLv3
 Group:		System Environment/Base
-Source0:	https://launchpad.net/cloud-utils/trunk/%{version}/+download/cloud-utils-%{version}.tar.gz
-Patch0001:	0001-growpart-fix-bug-occurring-if-start-sector-and-size-.patch
+Source0:	cloud-utils-0.31.tar.gz
 URL:		https://launchpad.net/cloud-utils
 Source1:	LICENSE
 
@@ -46,6 +45,11 @@ cp man/growpart.* $RPM_BUILD_ROOT/%{_mandir}/man1/
 %doc %{_mandir}/man1/growpart.*
 
 %changelog
+* Tue Jun 23 2020 Miroslav Rezanina <mrezanin@redhat.com> - 0.31-1
+- Rebase to 0.31 [bz#1846246]
+- Resolves: #bz#1846246
+  (cloud-util-growpart rebase to 0.31)
+
 * Wed Sep 04 2019 Miroslav Rezanina <mrezanin@redhat.com> - 0.29-3
 - Fix growpart error when partition size matches partition offset
 - Resolves: rhbz#1666854

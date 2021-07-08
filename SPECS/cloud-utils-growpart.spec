@@ -1,6 +1,6 @@
 Name:		cloud-utils-growpart
 Version:	0.31
-Release:	2%{?dist}
+Release:	3%{?dist}
 License:	GPLv3
 Group:		System Environment/Base
 Source0:	cloud-utils-0.31.tar.gz
@@ -11,6 +11,8 @@ BuildArch:	noarch
 
 # BZ 1933768 - cloud-utils-growpart: Wrong parsing of sfdisk output in french locale
 Patch1: cu-growpart-Use-LANG-C-to-parse-sfdisk-output.patch
+# For bz#1885992 - [RHEL-8] growpart doesn't work when LANG=cs_CZ.UTF-8
+Patch2: cu-Fix-issue-LP-1928167-growpart-doesn-t-work-when-LANG.patch
 
 Summary:	Script for growing a partition
 
@@ -48,6 +50,11 @@ cp man/growpart.* $RPM_BUILD_ROOT/%{_mandir}/man1/
 %doc %{_mandir}/man1/growpart.*
 
 %changelog
+* Mon Jun 14 2021 Miroslav Rezanina <mrezanin@redhat.com> - 0.31-3
+- cu-Fix-issue-LP-1928167-growpart-doesn-t-work-when-LANG.patch [bz#1885992]
+- Resolves: bz#1885992
+  ([RHEL-8] growpart doesn't work when LANG=cs_CZ.UTF-8)
+
 * Wed Jun 02 2021 Miroslav Rezanina <mrezanin@redhat.com> - 0.31-2
 - cu-growpart-Use-LANG-C-to-parse-sfdisk-output.patch [bz#1933768]
 - Resolves: bz#1933768
